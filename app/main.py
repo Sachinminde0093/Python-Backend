@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes.scheduling import router as scheduling_router
-from app.core.database import Base, engine
+from app.core.database import Base, engine, migrate_existing_database
 from app.models import station  # Registers Station and ChargingPort tables
 from app.api.routes.stations import router as stations_router
 from app.models import ev
@@ -16,7 +16,7 @@ from app.api.routes.dashboard import router as dashboard_router
 app = FastAPI(
     title="EnergyShare API",
     description="EV Charging Queue Optimization System",
-    version="1.0.0",
+    version="1.1.0",
 )
 
 # Local development CORS so Flutter web (served from a localhost port) can
@@ -30,6 +30,7 @@ app.add_middleware(
 )
 
 Base.metadata.create_all(bind=engine)
+migrate_existing_database()
 
 app.include_router(stations_router, prefix="/api/v1")
 app.include_router(queue_router, prefix="/api/v1")

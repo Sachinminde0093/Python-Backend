@@ -33,7 +33,7 @@ class QueueEntryResponse(BaseModel):
     charging_duration: float
     arrival_time: float
     deadline: float
-    status: Literal["waiting", "charging", "completed", "cancelled"]
+    status: Literal["waiting", "reserved", "charging", "completed", "cancelled"]
     vehicle: EVResponse
 
     model_config = ConfigDict(from_attributes=True)

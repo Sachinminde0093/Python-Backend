@@ -66,6 +66,8 @@ def compare_scheduling_algorithms(
 
                 completed_vehicles=result.completed_vehicles,
                 execution_time_ms=result.execution_time_ms,
+                makespan=max((vehicle.completion_time for vehicle in result.scheduled_vehicles), default=0.0),
+                total_completion_time=max((vehicle.completion_time for vehicle in result.scheduled_vehicles), default=0.0),
             )
             for name, result in results.items()
         }

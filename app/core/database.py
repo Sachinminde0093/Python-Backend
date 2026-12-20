@@ -28,3 +28,19 @@ def get_db():
         yield db
     finally:
         db.close()
+
+
+def migrate_existing_database():
+    """Apply small additive SQLite migrations for existing installations."""
+    from sqlalchemy import inspect, text
+
+    inspector = inspect(engine)
+    if "queue_entries" not in inspector.get_table_names():
+        return
+
+    columns = {column["name"] for column in inspector.get_columns("queue_entries")}
+    with engine.begin() as connection:
+        if "assigned_port_id" not in columns:
+            connection.execute(text("ALTER TABLE queue_entries ADD COLUMN assigned_port_id INTEGER REFERENCES charging_ports(id)"))
+        if "reserved_at" not in columns:
+            connection.execute(text("ALTER TABLE queue_entries ADD COLUMN reserved_at FLOAT"))

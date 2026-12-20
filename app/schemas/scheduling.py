@@ -118,6 +118,8 @@ class AlgorithmResultResponse(BaseModel):
 
     completed_vehicles: int
     execution_time_ms: float
+    makespan: float = 0.0
+    total_completion_time: float = 0.0
 
 
 # ============================================================

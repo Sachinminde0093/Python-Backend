@@ -46,6 +46,11 @@ class QueueEntry(Base):
         String(20),
         nullable=False,
         default="waiting",
+        index=True,
     )
+
+    # Port reservation is separate from an active charging session.
+    assigned_port_id = Column(Integer, ForeignKey("charging_ports.id"), nullable=True, index=True)
+    reserved_at = Column(Float, nullable=True)
 
     vehicle = relationship("EV", back_populates="queue_entries")
